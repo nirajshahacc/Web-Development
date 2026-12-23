@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h1>Student Login Portal</h1>
+        <button id="loginButton" aria-haspopup="dialog">Login</button>
+    </nav>
+
+    <main>
+        <h2>Welcome</h2>
+        <p id="message">Click Login to continue.</p>
+    </main>
+
+    <dialog id="loginModal" aria-labelledby="modalTitle">
+        <button id="closeButton" type="button" aria-label="Close">&times;</button>
+
+        <h2 id="modalTitle">Student Login</h2>
+
+        <form id="loginForm" method="dialog">
+            <label for="email">Student Email</label>
+            <input type="email" id="email" placeholder="student@example.com" required autofocus>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter a sample password" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
+
+    <script>
+        const loginModal = document.getElementById("loginModal");
+        const loginForm = document.getElementById("loginForm");
+
+        document.getElementById("loginButton").onclick = function () {
+            loginModal.showModal();
+        };
+
+        document.getElementById("closeButton").onclick = function () {
+            loginModal.close();
+        };
+
+        loginForm.onsubmit = function () {
+            document.getElementById("message").textContent =
+                "Demo form submitted.";
+        };
+
+        loginModal.onclose = function () {
+            loginForm.reset();
+        };
+    </script>
+</body>
+</html>
